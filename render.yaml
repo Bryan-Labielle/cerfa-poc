@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: poc-cerfa
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: APP_NAME
+        value: "POC Cerfa"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_URL
+        fromService:
+          type: web
+          name: poc-cerfa
+          property: host
+      - key: APP_KEY
+        sync: false  # Set manually in Render dashboard
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: SESSION_DRIVER
+        value: cookie
+      - key: CACHE_STORE
+        value: array
